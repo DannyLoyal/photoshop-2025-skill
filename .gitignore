@@ -1,0 +1,15 @@
+# Raw noisy Bilibili subtitles (already distilled into notes_part*.md & skills/)
+subtitles/
+
+# Temporary/partial media downloads
+*.mp4
+*.part
+*.part.*
+*.chunk
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
