@@ -25,6 +25,7 @@ license: MIT
 | [references/cases_p053_p076.md](./references/cases_p053_p076.md) | 实战案例 `P053–P076`（24 集全参数：图层顺序、混合模式、滤镜数值） | 复现磨砂玻璃、木墩贴图、水果冰封/切割/薄膜、热成像、烈焰玫瑰、拉直身份证等 |
 | [references/cases_p077_p100.md](./references/cases_p077_p100.md) | 实战案例 `P077–P100`（24 集全参数：图层顺序、混合模式、滤镜数值） | 复现剪纸风、公章制作、龟裂字、花瓶贴图、羽毛、火焰字、粉尘、放射光效等 |
 | [references/mcp_setup.md](./references/mcp_setup.md) | Windows COM / ExtendScript JSX / UXP WebSocket 三种 MCP 配置与能力边界 | 用户准备接入、排查或选择 Photoshop MCP Server 时 |
+| [references/local-bridge.md](./references/local-bridge.md) | 本机 `photoshop_local` UXP 直连 `batchPlay` 只读描述符排查（`numberOfDocuments` / `documentID`） | 状态查询返回空活动文档或 `photoshop_layers` 找不到文档 ID 时 |
 | [references/syllabus.md](./references/syllabus.md) | 100 集完整分集标题与时长索引（`P001–P100`） | 查找特定集数编号与时长 |
 | [references/illustration_painting_bv1le.md](./references/illustration_painting_bv1le.md) | PS 板绘环境与左手快捷键、套索/对称尺、降透起稿勾线、头发分束、两点透视与四肢手掌结构（`BV1LE1TzVECk` 13 集实录） | 进行 PS 板绘插画、二次元头发分束、人体透视起稿或配置绘画工作区时 |
 | [references/live2d_psd_prep.md](./references/live2d_psd_prep.md) | PS2025 Live2D 拆层红线、五官/头发/身体/手臂补绘细则、MCP/JSX 体检脚本及 `psd-check` 闭环 | 准备或排查 Live2D VTuber 立绘拆层 PSD、补绘遮挡区或与 `live2d` 技能联动验收时 |
@@ -55,9 +56,10 @@ license: MIT
    - 确保 PS 当前未停留在“另存为/滤镜确认/未提交文字”等**模态弹窗**中（否则 COM/JSX 会挂起超时）。
    - 执行快捷键前提醒或保持英文输入法。
 2. **工具选型与闭环验证**：
+   - 若会话已挂载 `photoshop_local` 类 UXP 直连工具：按 **`photoshop_status` → `photoshop_open`（获取文档 ID）→ `photoshop_layers`（获取图层结构与 ID）→ `photoshop_batch_play`（仅发送已知原生描述符，分阶段执行）→ `photoshop_export`（导出 PSD/PNG/JPG 验收）** 顺序操作；若状态查询报空活动文档（`Cannot read properties of null (reading 'id')`），按 [references/local-bridge.md](./references/local-bridge.md) 读取 `numberOfDocuments` 与 `documentID`。
    - 常规建文档、建组、改混合模式、调基础滤镜、批量导出优先直接调用 MCP 工具，**不要用 Computer Use 盲点屏幕坐标**。
-   - 调用 PS2025 创成式填充/扩展需走 **UXP + `batchPlay`** 路线；未封装的高级滤镜可通过 `ExecuteAction` / `batchPlay` 或运行预设 `.atn` 动作实现。
-   - 复杂步骤执行完后，**导出一张预览图（PNG/JPG）用视觉检查图层融合与文字位置**，发现偏差再微调参数。
+   - 调用 PS2025 创成式填充/扩展需走 **UXP + `batchPlay`** 路线（以当前连接实际支持为准）；未封装的高级滤镜可通过 `ExecuteAction` / `batchPlay` 或运行预设 `.atn` 动作实现。
+   - 复杂步骤执行完后，**导出一张预览图（PNG/JPG）用视觉检查图层融合与文字位置**，发现偏差再微调参数；遇到断连或超时先读回当前文档与图层状态再决定是否重试。
 3. **人工接力边界**：涉及高度依赖肉眼看边缘的**自由手绘蒙版过渡、液化精修推拉、复杂钢笔手工打锚点**时，先尝试 `Select Subject` / `Color Range` / 蒙版羽化；若仍需精细手绘，明确指出画笔大小/硬度/流量并请用户手动涂抹该步。
 
 ---

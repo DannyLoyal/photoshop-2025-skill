@@ -51,7 +51,7 @@ npx skills add DannyLoyal/photoshop-2025-skill --skill photoshop-2025
 ├── README.md                              # 项目主页与快速安装说明
 ├── AGENT_INSTALL.md                       # 专门写给 AI Agent 的自动安装与自检说明书
 ├── LICENSE                                # MIT 开源协议
-├── photoshop-2025-skill.zip               # 单文件可分发 Skill 压缩包（约 107 KB，含 8 个文件）
+├── photoshop-2025-skill.zip               # 单文件可分发 Skill 压缩包（约 108 KB，含 10 个文件）
 ├── PS2025_全量合集_发给GPT学习.md            # 单文件三合一全量合集（适合直接上传给网页版 GPT/Claude）
 ├── PS2025_学习笔记与MCP操作手册.md           # 100 集分阶段路线图 + MCP 映射 + 快捷键/避坑速查
 ├── notes_part1_basics.md                  # P001–P052 基础精讲与标准 PS2025 补充
@@ -62,12 +62,15 @@ npx skills add DannyLoyal/photoshop-2025-skill --skill photoshop-2025
 └── skills/
     └── photoshop-2025/                    # 标准 Agent Skill 目录（npx skills 默认识别）
         ├── SKILL.md                       # 精简主指令（无损法则 + MCP 协议 + 48 集特效 + 板绘/Live2D 速查）
-        └── references/                    # 按需加载参考库（Progressive Disclosure，共 7 份）
+        ├── agents/
+        │   └── openai.yaml                # Codex 显示名称与隐式触发配置
+        └── references/                    # 按需加载参考库（Progressive Disclosure，共 8 份）
             ├── basics_p001_p052.md
             ├── cases_p053_p076.md
             ├── cases_p077_p100.md
             ├── illustration_painting_bv1le.md  # PS 板绘插画、头发分束与人体透视（13 集实录）
             ├── live2d_psd_prep.md              # Live2D 立绘拆层红线、Cubism 5 插件与官方脚本铁律
+            ├── local-bridge.md                 # 本机 photoshop_local UXP 直连与文档 ID 排查
             ├── mcp_setup.md
             └── syllabus.md
 ```

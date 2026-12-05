@@ -1,0 +1,4 @@
+interface:
+  display_name: "Photoshop 2025 实战"
+policy:
+  allow_implicit_invocation: true
