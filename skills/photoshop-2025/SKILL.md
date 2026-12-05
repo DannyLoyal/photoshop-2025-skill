@@ -1,11 +1,13 @@
 ---
 name: photoshop-2025
 description: >-
-  Photoshop 2025 (PS2025) practical operations, layer/mask/filter recipes, and Windows MCP
-  automation playbook built from a 100-episode course (BV15mtcz7EYH). Use this skill whenever the
-  user asks to edit images, design posters/effects, troubleshoot PS tools/layers/masks/color
-  grading, learn PS2025 features (Selection Brush, Remove Tool, Generative Fill, Adjustment Brush),
-  or control Adobe Photoshop 2025 via MCP (COM, ExtendScript JSX, or UXP batchPlay).
+  Photoshop 2025 (PS2025) practical operations, layer/mask/filter recipes, digital painting/lineart/illustration
+  workflows, Live2D VTuber PSD layer splitting & prep, and Windows MCP automation playbook built from
+  100-episode course (BV15mtcz7EYH), painting series (BV1LE1TzVECk), and Live2D PSD prep guides. Use this skill
+  whenever the user asks to edit images, design posters/effects, draw or color illustrations/lineart/hair/anatomy
+  in PS, split or prepare Live2D model PSDs in PS2025, troubleshoot PS tools/layers/masks/color grading, learn
+  PS2025 features (Selection Brush, Remove Tool, Generative Fill, Adjustment Brush), or control Adobe Photoshop
+  2025 via MCP (COM, ExtendScript JSX, or UXP batchPlay).
 license: MIT
 ---
 
@@ -24,6 +26,8 @@ license: MIT
 | [references/cases_p077_p100.md](./references/cases_p077_p100.md) | 实战案例 `P077–P100`（24 集全参数：图层顺序、混合模式、滤镜数值） | 复现剪纸风、公章制作、龟裂字、花瓶贴图、羽毛、火焰字、粉尘、放射光效等 |
 | [references/mcp_setup.md](./references/mcp_setup.md) | Windows COM / ExtendScript JSX / UXP WebSocket 三种 MCP 配置与能力边界 | 用户准备接入、排查或选择 Photoshop MCP Server 时 |
 | [references/syllabus.md](./references/syllabus.md) | 100 集完整分集标题与时长索引（`P001–P100`） | 查找特定集数编号与时长 |
+| [references/illustration_painting_bv1le.md](./references/illustration_painting_bv1le.md) | PS 板绘环境与左手快捷键、套索/对称尺、降透起稿勾线、头发分束、两点透视与四肢手掌结构（`BV1LE1TzVECk` 13 集实录） | 进行 PS 板绘插画、二次元头发分束、人体透视起稿或配置绘画工作区时 |
+| [references/live2d_psd_prep.md](./references/live2d_psd_prep.md) | PS2025 Live2D 拆层红线、五官/头发/身体/手臂补绘细则、MCP/JSX 体检脚本及 `psd-check` 闭环 | 准备或排查 Live2D VTuber 立绘拆层 PSD、补绘遮挡区或与 `live2d` 技能联动验收时 |
 
 ---
 
@@ -90,3 +94,17 @@ license: MIT
 | **插画海报** | `P066` 水墨 / `P080` 剪纸风 / `P081` 复古游戏 | 晶格化+中间值+光照效果+反向渐变映射；`Ctrl+Alt+Shift+T` 10 层叠影配投影(`22px/50px`)；缩像素 + `索引颜色(19色)` | [cases_p053_p076.md](./references/cases_p053_p076.md) |
 | | `P084` 怪诞风 / `P090` 羽毛 / `P094` 剪贴花朵 | 分块错位 + `PL05` 调色；白条+`风`+`极坐标`+`切变`做羽毛；字母选区蒙版 + 跨界花朵 `3px` 羽化修边 | [cases_p077_p100.md](./references/cases_p077_p100.md) |
 | | `P096` 粉笔 / `P100` 多彩油画 | 去色 + `查找边缘` + 反相改 `滤色` 叠多层；`油画` + `海报边缘(8/1/1-2)` + `渐变映射` + AI 立体字穿插 | [cases_p077_p100.md](./references/cases_p077_p100.md) |
+
+---
+
+## 五、PS2025 板绘插画与 Live2D PSD 拆层速查
+
+1. **PS 板绘与结构起稿（详见 [illustration_painting_bv1le.md](./references/illustration_painting_bv1le.md)）**：
+   - **画布与环境**：插画新建 **`300 ppi`**，禁用只勾 C 盘作暂存盘；`Alt`/`Z`/`C`/`A`/`S`/`D` 等左手集中键位后务必保存工作区；始终在背景层上方新建图层起稿。
+   - **套索与头发分束**：`套索 + 隐藏蚂蚁线(Ctrl+H)` 一边卡重一边放轻塑造硬切边；头发先定「卤蛋」体块与发旋/发缝蓬松三角，按**前（刘海）/中（耳界侧发）/后（后发）**与大中小发束分层，AB 面扭转交接处主动加厚留隙，长发遇肩胸必做绕行转折。
+   - **人体四步法**：`火柴人比例 → 降透梯形剪影 → 3D 几何体块+横截面 → 顺结构勾线`；透视严守「近长远短」。
+2. **Live2D 立绘拆层与 PS2025 导出红线（详见 [live2d_psd_prep.md](./references/live2d_psd_prep.md)）**：
+   - **硬性规格**：`RGB 8-bit sRGB`、透明底、推荐 `4000px` 高；导出前清空 `窗口 → 路径` 对称路径、缩览图剪切到图层边界查游离脏点、禁用 `Fill`（全 `100%` 改用 `Opacity`）、混合模式仅限 `正常/正片叠底/滤色/线性减淡(100%)`、单层定形蒙版全部应用、全模型剪贴蒙版 `≤ 64`（多束刘海投影合并为单层置于 `脸部线稿` 与 `脸部底色` 之间）。
+   - **拆层与切口**：先拆后补；**半透明部件（薄纱/丝带）严禁用圆形交叠切口**（防 Alpha 叠加发黑），必须平直对缝；不透明关节用圆形/椭圆形交错切口。原画定稿后五官直切防外部生图漂移，补绘回传用 `差值` 对齐 + 套索蒙版局部融合。
+   - **官方插件与脚本避坑**：Cubism 5 素材分割插件（`插件 → Live2D Cubism Material Separation`）非扩散生成、选区须 `≤ 400 万 px`；运行官方脚本严守顺序 **`Live2D_Preprocess.jsx`（不想被合并的组名开头加 `*`）→ `Live2D_Cleaning.jsx`（严禁重名层/组防误删）**。
+   - **跨技能验收闭环**：PS 端保存母图 `*_master.psd` 与交付版 `*_cubism.psd` 后，移交 **`live2d`** 技能运行 `python "~/.agents/skills/live2d/scripts/live2d_cli.py" psd-check "<file.psd>" --json`（Windows PowerShell 可用 `"$HOME\.agents\skills\live2d\scripts\live2d_cli.py"`）自动体检，通过后再进 Cubism 绑定（面向 VTS/5.2 及更早版本时选「5.2 或更早版本的混合模式」导入）。

@@ -46,18 +46,20 @@
 
 ### 方式 C：纯网页端 AI（ChatGPT / GPTs 等无本地文件系统权限）
 如果你的环境中无法读写本地 `~/.agents/skills/`：
-1. 请主人直接下载本仓库根目录的 **[`PS2025_全量合集_发给GPT学习.md`](./PS2025_全量合集_发给GPT学习.md)**（单文件，约 232 KB），上传到对话或知识库中。
-2. 通读其中的第一部分总手册与第二至四部分的 100 集精讲/48 集实战参数。
+1. 请主人直接下载本仓库根目录的 **[`PS2025_全量合集_发给GPT学习.md`](./PS2025_全量合集_发给GPT学习.md)**（单文件，约 284 KB），上传到对话或知识库中。
+2. 通读其中的总手册、100 集精讲/48 集实战参数、板绘插画规范与 Live2D 拆层指南。
 
 ---
 
 ## 第二步：安装校验清单（Agent 自检）
 
-安装完成后，请核查目标目录下必须存在以下 **6 个文件**：
-- `photoshop-2025/SKILL.md`（主技能入口，含 48 集特效速查表与执行协议）
+安装完成后，请核查目标目录下必须存在以下 **8 个文件**：
+- `photoshop-2025/SKILL.md`（主技能入口，含 48 集特效速查表、板绘/Live2D 速查与执行协议）
 - `photoshop-2025/references/basics_p001_p052.md`（基础课与标准 PS2025 补充）
 - `photoshop-2025/references/cases_p053_p076.md`（实战案例上：24 集全参数）
 - `photoshop-2025/references/cases_p077_p100.md`（实战案例下：24 集全参数）
+- `photoshop-2025/references/illustration_painting_bv1le.md`（PS 板绘插画、头发分束与人体透视）
+- `photoshop-2025/references/live2d_psd_prep.md`（Live2D 拆层红线、Cubism 5 插件与官方脚本铁律）
 - `photoshop-2025/references/mcp_setup.md`（Windows PS2025 MCP 三路接入指南）
 - `photoshop-2025/references/syllabus.md`（100 集完整课程目录与时长）
 
@@ -77,6 +79,6 @@
 ## 第四步：向主人汇报（回复模板）
 
 完成安装并读取 `SKILL.md` 后，请简洁告知主人：
-1. `photoshop-2025` 技能已安装的路径及文件校验结果（6/6 文件就绪）。
-2. 你已掌握的核心能力（PS2025 无损工作流、48 个海报/修图/特效实战完整图层与参数配方、以及后续接入 Photoshop MCP 的操作规范）。
+1. `photoshop-2025` 技能已安装的路径及文件校验结果（8/8 文件就绪）。
+2. 你已掌握的核心能力（PS2025 无损工作流、48 个海报/修图/特效实战完整图层与参数配方、PS 板绘插画与人体透视、Live2D 皮套拆层与官方脚本/插件规范，以及后续接入 Photoshop MCP 的操作规范）。
 3. 询问主人当前是想**咨询修图/设计做法**，还是需要你**协助配置 Photoshop 2025 MCP 直接实操**。

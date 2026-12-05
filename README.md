@@ -5,7 +5,7 @@
 [![Photoshop](https://img.shields.io/badge/Adobe_Photoshop-2025_(v26.x)-31A8FF)](./ps2025_mcp_guide.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 
-将 B 站 100 集 Photoshop 零基础到实战教程（[`BV15mtcz7EYH`](https://b23.tv/vKTWzdN)，总时长 17 小时 11 分 33 秒）系统化整理为 **AI 可直接按需学习的 Agent Skill（`photoshop-2025`）**、**48 集全参数实战笔记** 与 **Windows Photoshop 2025 MCP 自动化接入指南**。
+将 B 站 100 集 Photoshop 零基础到实战教程（[`BV15mtcz7EYH`](https://b23.tv/vKTWzdN)，总时长 17 小时 11 分 33 秒）、PS 板绘插画教程（`BV1LE1TzVECk` 13 集）以及 **Live2D VTuber 拆层 PSD 官方规范与插件/脚本指南** 系统化整理为 **AI 可直接按需学习的“三合一” Agent Skill（`photoshop-2025`）**、**48 集全参数实战笔记** 与 **Windows Photoshop 2025 MCP 自动化接入指南**。
 
 > **为什么值得装？**  
 > 教程后半段 **48 个综合实战练习题（P053–P100）** 中有 35 集在原视频平台缺失或字幕错位，本项目已通过逐集读取原视频画面（图层面板、混合模式、滤镜弹窗）与讲师口播，**100% 补全了全部 48 集实战案例的真实图层顺序、菜单路径与精确数值参数**。
@@ -24,7 +24,7 @@ https://github.com/DannyLoyal/photoshop-2025-skill/blob/main/AGENT_INSTALL.md
 如果不支持 npx，请按 AGENT_INSTALL.md 把 skills/photoshop-2025/ 安装到我的全局 skills 目录并校验文件完整性。装好后告诉我你学会了哪些 PS2025 能力。
 ```
 
-> 如果是 **网页版 ChatGPT（无本地终端/文件系统）**：直接下载根目录的 [`PS2025_全量合集_发给GPT学习.md`](./PS2025_全量合集_发给GPT学习.md)（单文件约 232 KB）上传给 GPT 即可。
+> 如果是 **网页版 ChatGPT（无本地终端/文件系统）**：直接下载根目录的 [`PS2025_全量合集_发给GPT学习.md`](./PS2025_全量合集_发给GPT学习.md)（单文件约 284 KB，已包含修图特效 + 板绘插画 + Live2D 拆层全量内容）上传给 GPT 即可。
 
 ---
 
@@ -51,8 +51,8 @@ npx skills add DannyLoyal/photoshop-2025-skill --skill photoshop-2025
 ├── README.md                              # 项目主页与快速安装说明
 ├── AGENT_INSTALL.md                       # 专门写给 AI Agent 的自动安装与自检说明书
 ├── LICENSE                                # MIT 开源协议
-├── photoshop-2025-skill.zip               # 单文件可分发 Skill 压缩包（约 80 KB）
-├── PS2025_全量合集_发给GPT学习.md            # 单文件全量合集（适合直接上传给网页版 GPT/Claude）
+├── photoshop-2025-skill.zip               # 单文件可分发 Skill 压缩包（约 107 KB，含 8 个文件）
+├── PS2025_全量合集_发给GPT学习.md            # 单文件三合一全量合集（适合直接上传给网页版 GPT/Claude）
 ├── PS2025_学习笔记与MCP操作手册.md           # 100 集分阶段路线图 + MCP 映射 + 快捷键/避坑速查
 ├── notes_part1_basics.md                  # P001–P052 基础精讲与标准 PS2025 补充
 ├── notes_part2_cases_a.md                 # P053–P076 实战案例上（24/24 全参数）
@@ -61,11 +61,13 @@ npx skills add DannyLoyal/photoshop-2025-skill --skill photoshop-2025
 ├── raw_syllabus.md                        # 100 集原始分 P 标题与时长目录
 └── skills/
     └── photoshop-2025/                    # 标准 Agent Skill 目录（npx skills 默认识别）
-        ├── SKILL.md                       # 精简主指令（无损法则 + MCP 协议 + 48 集速查索引）
-        └── references/                    # 按需加载参考库（Progressive Disclosure）
+        ├── SKILL.md                       # 精简主指令（无损法则 + MCP 协议 + 48 集特效 + 板绘/Live2D 速查）
+        └── references/                    # 按需加载参考库（Progressive Disclosure，共 7 份）
             ├── basics_p001_p052.md
             ├── cases_p053_p076.md
             ├── cases_p077_p100.md
+            ├── illustration_painting_bv1le.md  # PS 板绘插画、头发分束与人体透视（13 集实录）
+            ├── live2d_psd_prep.md              # Live2D 立绘拆层红线、Cubism 5 插件与官方脚本铁律
             ├── mcp_setup.md
             └── syllabus.md
 ```
@@ -79,6 +81,9 @@ npx skills add DannyLoyal/photoshop-2025-skill --skill photoshop-2025
 3. **专为 PS2025 + MCP 实战设计**：
    - 梳理 **Windows COM**（免插件）、**ExtendScript JSX**（110+ 工具）、**UXP + WebSocket**（支持创成式填充 `batchPlay`）三条开源 MCP 接入路径；
    - 明确指出哪些任务直接走 MCP 秒级执行，哪些精细手涂/液化步需配合预览图或人工接力。
+4. **拓展覆盖板绘插画与 Live2D 皮套拆层**：
+   - 收录 `BV1LE1TzVECk` 13 集 PS 板绘环境配置、套索硬切边、头发大中小发束分层与人体透视四步法；
+   - 收录 Live2D 立绘拆层红线（`RGB 8-bit sRGB`、禁用 `Fill`、半透明平直对缝）、Cubism 5 官方素材分割插件规则、`Live2D_Preprocess.jsx → Live2D_Cleaning.jsx` 执行铁律及 `psd-check` 验收闭环。
 
 ---
 

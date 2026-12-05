@@ -1,5 +1,6 @@
 # Raw noisy Bilibili subtitles (already distilled into notes_part*.md & skills/)
 subtitles/
+subtitles_*/
 
 # Temporary/partial media downloads
 *.mp4
